@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "esp_device_pool"
+dynamic = ["version"]
+description = "Python client for ESP Device Server"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Rupali Fartade", email = "rupalifartade14@gmail.com"}
+]
+maintainers = [
+    {name = "Rupali Fartade", email = "rupalifartade14@gmail.com"}
+]
+keywords = ["esp32", "esp8266", "device-management", "firmware", "testing"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Software Development :: Testing",
+    "Topic :: System :: Hardware",
+]
+requires-python = ">=3.7"
+dependencies = [
+    "requests>=2.25.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=6.0",
+    "pytest-cov>=2.10",
+    "black>=21.0",
+    "flake8>=3.8",
+    "mypy>=0.800",
+]
+test = [
+    "pytest>=6.0",
+    "pytest-cov>=2.10",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/esp_device_pool"
+Documentation = "https://github.com/yourusername/esp_device_pool#readme"
+Repository = "https://github.com/yourusername/esp_device_pool.git"
+"Bug Tracker" = "https://github.com/yourusername/esp_device_pool/issues"
+
+[project.scripts]
+esp-device-pool = "esp_device_pool.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["esp_device_pool*"]
+
+[tool.setuptools.package-data]
+esp_device_pool = ["*.txt", "*.md"]
+
+[tool.black]
+line-length = 88
+target-version = ['py37']
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]

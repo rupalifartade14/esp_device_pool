@@ -1,0 +1,7 @@
+include README.md
+include LICENSE
+include requirements.txt
+include esp_device_pool/__version__.py
+recursive-include tests *
+recursive-exclude * __pycache__
+recursive-exclude * *.py[co]
